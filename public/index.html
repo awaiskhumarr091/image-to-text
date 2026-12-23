@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Image to Text Converter — Free OCR, No Sign Up</title>
+  <meta name="description" content="Turn photos, screenshots and scans into editable text. Free image to text converter with private on-device OCR and a stronger Cloud AI engine for hard images. Up to 20 images at once, 20 languages." />
+  <meta name="theme-color" content="#f4efe4" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Image to Text Converter — Free OCR, No Sign Up" />
+  <meta property="og:description" content="Read text from photos, screenshots and scans. Private local OCR in your browser, plus Cloud AI OCR for hard images." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/shared.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Image to Text Converter",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "description": "Free image to text converter. Read text from images with private local OCR or Cloud AI OCR.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this image to text converter free?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. There is no sign up and no cost. Local OCR has no limit. Cloud AI OCR is limited to 10 images a day for each visitor because it uses an outside service." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this an AI image to text tool?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes, both engines use AI. Local OCR uses Tesseract, which reads lines of text with a neural network. Cloud AI OCR uses OCR.space, a stronger online engine. Neither one describes pictures. They only read the words in them." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can it read handwriting?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Local OCR cannot. It is made for printed text. Cloud AI may read neat handwriting, but messy or joined writing often comes out wrong, so always check the result." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it work on iPhone and Android?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Open this page in Safari or Chrome and choose a photo. On phones you can also use the built-in tools: Live Text on iPhone and Google Lens on Android. This tool helps when you need many images at once, a .txt file, or a computer." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I get the text into Word?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Click Copy text, open Word, and paste. Or click Download .txt and open the file in Word. You get the words only. Fonts, colors, tables and columns are not kept." }
+      },
+      {
+        "@type": "Question",
+        "name": "How many images can I convert at once?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Up to 20 images at once. Local OCR has no limit per day. Cloud AI OCR gives each visitor 10 images a day." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/" aria-label="Image to Text — home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 9h8"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+        </span>
+        <span class="brand-name">Image <b>to</b> Text</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="Main">
+        <a href="#tool">Tool</a>
+        <a href="#how">How it works</a>
+        <a href="#compare">Compare</a>
+        <a href="#faq">FAQ</a>
+        <a href="/about.html">About</a>
+        <a class="nav-cta" href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="kicker">Free image to text converter</span>
+          <h1>Turn any image into <span class="hero-mark">editable text.</span></h1>
+          <p class="hero-lead">Read photos, screenshots and scans with two OCR engines. Local OCR runs in your browser and keeps images private. Cloud AI handles hard photos, stylish fonts and busy backgrounds.</p>
+          <ul class="hero-badges">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No sign up</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Private local mode</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Up to 20 images at once</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#tool">Convert an image</a>
+            <a class="btn btn-light" href="#how">See how it works</a>
+          </div>
+          <p class="hero-note">Free · No account · Works on phone and computer</p>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="scan-card scan-photo">
+            <div class="scan-label">photo.jpg</div>
+            <div class="scan-photo-lines">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="scan-beam"></div>
+          </div>
+          <div class="scan-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </div>
+          <div class="scan-card scan-text">
+            <div class="scan-label">text</div>
+            <pre>Invoice #2041
+Total: $48.00
+Due: 12 Jan 2027<span class="caret"></span></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tool workspace -->
+    <section class="tool-section" id="tool">
+      <div class="container">
+        <div class="tool-shell">
+          <div class="tool-top">
+            <div>
+              <div class="tool-kicker">Workspace</div>
+              <h2>Convert an image to text</h2>
+            </div>
+            <div class="tool-privacy" id="toolPrivacy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              <span id="toolPrivacyText">Private: images stay on your device</span>
+            </div>
+          </div>
+
+          <div class="tool-grid">
+            <!-- Controls -->
+            <div class="controls">
+              <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Add images: drop files here, or press Enter to choose images">
+                <div class="dropzone-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                </div>
+                <div class="dropzone-title">Drop images here or <span class="dropzone-link">choose images</span></div>
+                <div class="dropzone-hint">Or paste a screenshot with <kbd>Ctrl</kbd> + <kbd>V</kbd> (<kbd>Cmd</kbd> + <kbd>V</kbd> on Mac). Up to 20 at once.</div>
+                <div class="format-chips" aria-hidden="true">
+                  <span>JPG</span><span>PNG</span><span>WEBP</span><span>HEIC</span><span>BMP</span><span>GIF</span>
+                </div>
+                <input type="file" id="fileInput" accept="image/*,.heic,.heif,.jpg,.jpeg,.png,.webp,.bmp,.gif" multiple hidden />
+              </div>
+
+              <fieldset class="engine-picker">
+                <legend class="field-label">Choose your OCR engine</legend>
+                <div class="engine-options">
+                  <label class="engine-option">
+                    <input type="radio" name="engine" value="local" checked />
+                    <span class="engine-card">
+                      <span class="engine-head"><span class="engine-name">Local OCR</span><span class="engine-dot" aria-hidden="true"></span></span>
+                      <span class="engine-sub">Tesseract · runs on your device</span>
+                      <span class="engine-desc">Fast, private and unlimited. Best for screenshots and clear documents. Your images never leave your device.</span>
+                      <span class="engine-tags"><span>Private</span><span>Unlimited</span><span>20 languages</span></span>
+                    </span>
+                  </label>
+                  <label class="engine-option">
+                    <input type="radio" name="engine" value="cloud" />
+                    <span class="engine-card">
+                      <span class="engine-head"><span class="engine-name">Cloud AI OCR</span><span class="engine-dot" aria-hidden="true"></span></span>
+                      <span class="engine-sub">OCR.space · runs online</span>
+                      <span class="engine-desc">A stronger AI engine online. Best for hard photos, stylish fonts and busy backgrounds. Your image is sent to OCR.space.</span>
+                      <span class="engine-tags"><span>Stronger on hard images</span><span>Auto language</span><span id="cloudLimitTag">10 a day</span></span>
+                    </span>
+                  </label>
+                </div>
+                <p class="engine-note" id="cloudNote">Local OCR is on by default. Cloud AI reads up to 10 images a day per visitor.</p>
+              </fieldset>
+
+              <div class="option-row">
+                <label class="field-label" for="langSelect">Language of the text</label>
+                <div class="select-wrap">
+                  <select id="langSelect">
+                    <option value="eng" selected>English</option>
+                    <option value="spa">Spanish (Español)</option>
+                    <option value="fra">French (Français)</option>
+                    <option value="deu">German (Deutsch)</option>
+                    <option value="ita">Italian (Italiano)</option>
+                    <option value="por">Portuguese (Português)</option>
+                    <option value="nld">Dutch (Nederlands)</option>
+                    <option value="pol">Polish (Polski)</option>
+                    <option value="tur">Turkish (Türkçe)</option>
+                    <option value="ind">Indonesian (Bahasa Indonesia)</option>
+                    <option value="vie">Vietnamese (Tiếng Việt)</option>
+                    <option value="rus">Russian (Русский)</option>
+                    <option value="ara">Arabic (العربية)</option>
+                    <option value="hin">Hindi (हिन्दी)</option>
+                    <option value="heb">Hebrew (עברית)</option>
+                    <option value="tha">Thai (ไทย)</option>
+                    <option value="chi_sim">Chinese Simplified (简体中文)</option>
+                    <option value="chi_tra">Chinese Traditional (繁體中文)</option>
+                    <option value="jpn">Japanese (日本語)</option>
+                    <option value="kor">Korean (한국어)</option>
+                  </select>
+                </div>
+                <label class="check-row">
+                  <input type="checkbox" id="mixedEnglish" />
+                  <span>
+                    <span class="check-title">Also read English (mixed text)</span>
+                    <span class="check-sub">Useful when the image has your language plus English words or names.</span>
+                  </span>
+                </label>
+              </div>
+
+              <label class="check-row">
+                <input type="checkbox" id="cleanupToggle" checked />
+                <span>
+                  <span class="check-title">Clean up the image first</span>
+                  <span class="check-sub">Straightens tilted photos, removes shadows and enlarges small text before reading.</span>
+                </span>
+              </label>
+
+              <div class="controls-actions">
+                <button type="button" class="btn btn-primary btn-block btn-convert" id="convertBtn">Convert to text</button>
+                <p class="engine-hint" id="engineHint">Local OCR: your images stay on your device. If a result looks wrong, you can send that one image to Cloud AI.</p>
+              </div>
+            </div>
+
+            <!-- Results -->
+            <div class="results">
+              <div class="results-head">
+                <div class="results-title-wrap">
+                  <h3>Your text</h3>
+                  <span class="results-count" id="resultsCount">No images yet</span>
+                </div>
+                <div class="results-actions" id="resultsActions" hidden>
+                  <button type="button" class="btn btn-small btn-ghost" id="copyAll">Copy all text</button>
+                  <button type="button" class="btn btn-small btn-ghost" id="downloadAll">Download all (.txt)</button>
+                  <button type="button" class="btn btn-small btn-ghost" id="clearAll">Clear all</button>
+                </div>
+              </div>
+
+              <div class="progress-wrap" id="progressWrap" hidden>
+                <div class="progress-top">
+                  <span id="progressLabel">Reading…</span>
+                  <span id="progressPct">0%</span>
+                </div>
+                <div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <span id="progressFill"></span>
+                </div>
+              </div>
+
+              <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+
+              <div class="empty" id="resultsEmpty">
+                <div class="empty-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+                </div>
+                <strong>Your text will appear here</strong>
+                <p>Add one or more images, choose an engine, and press <b>Convert to text</b>. You can edit the result and save it as a .txt file.</p>
+              </div>
+
+              <div class="result-list" id="resultList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section section-alt" id="how">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">How it works</span>
+          <h2>Three steps from image to editable text</h2>
+          <p>No account, no setup. Pick an engine, add your pictures and take the words with you.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="step-num">01</div>
+            <h3>Choose an engine</h3>
+            <p>Local OCR reads on your device. Cloud AI OCR reads online with a stronger engine. Local is set by default.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">02</div>
+            <h3>Add your images</h3>
+            <p>Drop files on the box, pick them from your device, or paste a screenshot with Ctrl + V. Pick the language of the text if you know it.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">03</div>
+            <h3>Review and save</h3>
+            <p>A bar shows the progress and the engine in use. Fix any mistakes in the text box, then copy the words or download a .txt file.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compare engines -->
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Compare engines</span>
+          <h2>Local OCR or Cloud AI OCR?</h2>
+          <p>Both engines use AI to read text. They differ in where they run, how strong they are, and what happens to your image.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr-only">Feature</span></th>
+                <th scope="col" class="col-local">Local OCR <small>Tesseract · on your device</small></th>
+                <th scope="col" class="col-cloud">Cloud AI OCR <small>OCR.space · online</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Speed</th>
+                <td class="col-local">A few seconds per image. The first read takes longer, because your browser downloads the engine and a language file.</td>
+                <td class="col-cloud">Depends on your internet. The image goes online, is read, and the text comes back.</td>
+              </tr>
+              <tr>
+                <th scope="row">Accuracy</th>
+                <td class="col-local">Very good on clear printed text. Weak on stylish fonts and busy pictures.</td>
+                <td class="col-cloud">A stronger engine for harder images: photos, stylish fonts and busy backgrounds. Always check names and numbers.</td>
+              </tr>
+              <tr>
+                <th scope="row">Languages</th>
+                <td class="col-local">20 languages. Pick one, and add English for mixed text.</td>
+                <td class="col-cloud">Detects the language automatically. You can also pick one of the 20 languages.</td>
+              </tr>
+              <tr>
+                <th scope="row">Privacy</th>
+                <td class="col-local">Your image never leaves your device.</td>
+                <td class="col-cloud">Your image is sent to OCR.space. We do not save it.</td>
+              </tr>
+              <tr>
+                <th scope="row">Free limit</th>
+                <td class="col-local">None.</td>
+                <td class="col-cloud">10 images a day per visitor.</td>
+              </tr>
+              <tr>
+                <th scope="row">Best for</th>
+                <td class="col-local">Screenshots, documents, private papers and many images at once.</td>
+                <td class="col-cloud">Hard photos, signs, stylish text, and images where Local OCR made mistakes.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tips -->
+    <section class="section section-alt" id="tips">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Tips for the best result</span>
+          <h2>Five habits that make OCR more accurate</h2>
+          <p>Most bad results come from a small set of easy fixes. Try these before you blame the engine.</p>
+        </div>
+        <div class="card-grid">
+          <article class="info-card">
+            <div class="num">01</div>
+            <h3>Hold the phone flat above the page</h3>
+            <p>Local OCR can straighten a tilt of up to 15 degrees. If the image is sideways, click the rotate button and read it again.</p>
+          </article>
+          <article class="info-card">
+            <div class="num">02</div>
+            <h3>Use even light</h3>
+            <p>Avoid glare from a lamp or window. Glare hides letters, and hidden letters are harder to fix than a soft shadow.</p>
+          </article>
+          <article class="info-card">
+            <div class="num">03</div>
+            <h3>Crop to the text</h3>
+            <p>Cut out pictures, borders and the table under the page. The engine only has to look at the words.</p>
+          </article>
+          <article class="info-card">
+            <div class="num">04</div>
+            <h3>Make tiny text bigger</h3>
+            <p>Zoom in before you take a screenshot. Small letters lose shape, and no engine can guess them back.</p>
+          </article>
+          <article class="info-card">
+            <div class="num">05</div>
+            <h3>Pick the right language</h3>
+            <p>With the wrong language, letters like é, ñ or ü often come out wrong. For mixed text, turn on “Also read English”.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- What it cannot do -->
+    <section class="section" id="limits">
+      <div class="container limits-grid">
+        <div>
+          <span class="kicker">Know the limits</span>
+          <h2>What it cannot do</h2>
+          <p class="muted">OCR is good at printed words, not magic. These are the cases where you should check the result or use another tool.</p>
+        </div>
+        <ul class="limit-list">
+          <li><strong>Handwriting</strong><span>Local OCR does not read it. Cloud AI may manage neat writing, but messy writing often comes out wrong.</span></li>
+          <li><strong>Layout</strong><span>You get plain text. Fonts, colors and tables are not kept. Two columns may come out in the wrong order.</span></li>
+          <li><strong>PDF files</strong><span>This page reads images only. Take a screenshot of a PDF page, or export it as an image first.</span></li>
+          <li><strong>Huge images</strong><span>Images longer than 2,400 pixels are made smaller first. Cloud AI images are made smaller than 1 MB.</span></li>
+          <li><strong>Unlimited Cloud AI</strong><span>It uses a free outside service, so each visitor gets 10 reads a day. Local OCR stays unlimited.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="section section-alt" id="privacy">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Privacy</span>
+          <h2>Where do your images go?</h2>
+          <p>Short answer: with Local OCR they never leave your device. With Cloud AI OCR they pass through our server to OCR.space.</p>
+        </div>
+        <div class="privacy-grid">
+          <article class="privacy-card local">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              With Local OCR: nowhere
+            </h3>
+            <p>The engine runs inside your browser, on your own phone or computer. The first time, your browser downloads the engine and the file for your language. The English file is about 2 MB; other languages are 0.4 to 3 MB. Your browser keeps it, so the next visit starts faster.</p>
+          </article>
+          <article class="privacy-card cloud">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.5-7.97 6 6 0 0 1 11.5-1.5A4.5 4.5 0 0 1 17.5 18Z"/></svg>
+              With Cloud AI OCR: to OCR.space
+            </h3>
+            <p>The image is sent through our server to <a href="https://ocr.space/" target="_blank" rel="noopener noreferrer">OCR.space</a>, which reads it and sends the text back. We do not save your image or its text. OCR.space explains how it handles images in its own privacy policy.</p>
+          </article>
+        </div>
+        <p class="privacy-note">For private papers like bills or ID cards, use Local OCR. Read the full details in our <a href="/privacy.html">Privacy Policy</a>.</p>
+      </div>
+    </section>
+
+    <!-- Languages -->
+    <section class="section" id="languages">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Languages</span>
+          <h2>20 languages it can read</h2>
+          <p>Pick the language of the text in the workspace. English and languages with Latin letters read best with Local OCR.</p>
+        </div>
+        <ul class="lang-cloud">
+          <li>English <span>English</span></li>
+          <li>Spanish <span>Español</span></li>
+          <li>French <span>Français</span></li>
+          <li>German <span>Deutsch</span></li>
+          <li>Italian <span>Italiano</span></li>
+          <li>Portuguese <span>Português</span></li>
+          <li>Dutch <span>Nederlands</span></li>
+          <li>Polish <span>Polski</span></li>
+          <li>Turkish <span>Türkçe</span></li>
+          <li>Indonesian <span>Bahasa Indonesia</span></li>
+          <li>Vietnamese <span>Tiếng Việt</span></li>
+          <li>Russian <span>Русский</span></li>
+          <li>Arabic <span>العربية</span></li>
+          <li>Hindi <span>हिन्दी</span></li>
+          <li>Hebrew <span>עברית</span></li>
+          <li>Thai <span>ไทย</span></li>
+          <li>Chinese Simplified <span>简体中文</span></li>
+          <li>Chinese Traditional <span>繁體中文</span></li>
+          <li>Japanese <span>日本語</span></li>
+          <li>Korean <span>한국어</span></li>
+        </ul>
+        <p class="privacy-note">Chinese, Japanese, Arabic and Hindi work too, but Local OCR makes more mistakes with them. Check the result, or try Cloud AI OCR for those images.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker">Questions people ask</span>
+          <h2>Frequently asked questions</h2>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>Is this image to text converter free?</summary>
+            <div class="faq-answer"><p>Yes. There is no sign up and no cost. Local OCR has no limit. Cloud AI OCR is limited to 10 images a day for each visitor, because it uses an outside service.</p></div>
+          </details>
+          <details>
+            <summary>Is this an AI image to text tool?</summary>
+            <div class="faq-answer"><p>Yes, both engines use AI. Local OCR uses Tesseract, which reads lines of text with a neural network. Cloud AI OCR uses OCR.space, a stronger online engine. Neither one describes pictures. They only read the words in them.</p></div>
+          </details>
+          <details>
+            <summary>Can it read handwriting?</summary>
+            <div class="faq-answer"><p>Local OCR cannot. It is made for printed text. Cloud AI may read neat handwriting, but messy or joined writing often comes out wrong, so always check the result.</p></div>
+          </details>
+          <details>
+            <summary>Does it work on iPhone and Android?</summary>
+            <div class="faq-answer"><p>Yes. Open this page in Safari or Chrome and choose a photo. Phones also have their own option: Live Text on iPhone and Google Lens on Android. This tool helps when you need many images at once, a .txt file, or a computer.</p></div>
+          </details>
+          <details>
+            <summary>How do I get the text into Word?</summary>
+            <div class="faq-answer"><p>Click Copy text, open Word, and paste. Or click Download .txt and open the file in Word. You get the words only. Fonts, colors, tables and columns are not kept.</p></div>
+          </details>
+          <details>
+            <summary>How many images can I convert at once?</summary>
+            <div class="faq-answer"><p>Up to 20 images at once. Local OCR has no limit per day. Cloud AI OCR gives each visitor 10 images a day.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Ready to pull the words out of your image?</h2>
+            <p>Free, no sign up. Local OCR has no limit and keeps your images on your device.</p>
+          </div>
+          <a class="btn btn-accent" href="#tool">Open the converter</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Image to Text — home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 9h8"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+          </span>
+          <span class="brand-name">Image <b>to</b> Text</span>
+        </a>
+        <p>Free image to text converter. Read text on your device, or use Cloud AI for hard images.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tool</h4>
+        <ul>
+          <li><a href="/#tool">Image to Text</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#compare">Local vs Cloud AI</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Use</a></li>
+          <li><a href="/cookies.html">Cookie Policy</a></li>
+          <li><a href="/disclaimer.html">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> Image to Text. All rights reserved.</span>
+      <span>Last updated: December 2026</span>
+    </div>
+  </footer>
+</body>
+</html>
