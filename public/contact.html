@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — Image to Text</title>
+  <meta name="description" content="Contact the Image to Text team. Send a bug report, feedback, a business question or a tool idea." />
+  <meta name="theme-color" content="#f4efe4" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/shared.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/" aria-label="Image to Text — home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 9h8"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+        </span>
+        <span class="brand-name">Image <b>to</b> Text</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="Main">
+        <a href="/#tool">Tool</a>
+        <a href="/#how">How it works</a>
+        <a href="/#compare">Compare</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/about.html">About</a>
+        <a class="nav-cta" href="/contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="kicker">Contact</span>
+        <h1>Say hello, report a bug, or suggest the next tool.</h1>
+        <p class="page-lead">We read every message. A clear note with the page name and a screenshot helps us fix things faster.</p>
+      </div>
+    </section>
+
+    <section class="page-body">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-side">
+            <div class="contact-card">
+              <h3>Email us</h3>
+              <p>The fastest way to reach us.</p>
+              <a href="mailto:hello@example.com">hello@example.com</a>
+            </div>
+            <div class="contact-card">
+              <h3>Bug report</h3>
+              <p>Tell us what you did, what you expected, and what happened. If you can, add the image type and the engine you used (Local or Cloud AI).</p>
+            </div>
+            <div class="contact-card">
+              <h3>Next tool idea</h3>
+              <p>More tools are on the way. If you need a specific converter or a language for OCR, tell us.</p>
+            </div>
+            <div class="contact-card">
+              <h3>Before you write</h3>
+              <p>Many answers are on the home page.</p>
+              <a href="/#faq">Read the FAQ</a>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <h2 style="font-size:1.5rem;margin-bottom:6px;">Send a message</h2>
+            <p class="muted" style="font-size:0.9rem;margin-bottom:22px;">This form opens your email app with the message ready to send. Nothing is uploaded to this site.</p>
+            <form id="contactForm" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="name">Your name</label>
+                  <input id="name" name="name" type="text" autocomplete="name" placeholder="Awais" required />
+                </div>
+                <div class="form-field">
+                  <label for="email">Your email</label>
+                  <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="subject">Subject</label>
+                <select id="subject" name="subject">
+                  <option value="Feedback">Feedback</option>
+                  <option value="Bug report">Bug report</option>
+                  <option value="Business question">Business question</option>
+                  <option value="Tool suggestion">Tool suggestion</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Tell us what is on your mind…" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Open email app</button>
+              <p class="form-hint">We usually reply within 2 working days.</p>
+              <p class="form-status" id="formStatus" role="status" hidden></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Image to Text — home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 9h8"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+          </span>
+          <span class="brand-name">Image <b>to</b> Text</span>
+        </a>
+        <p>Free image to text converter. Read text on your device, or use Cloud AI for hard images.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tool</h4>
+        <ul>
+          <li><a href="/#tool">Image to Text</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#compare">Local vs Cloud AI</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Use</a></li>
+          <li><a href="/cookies.html">Cookie Policy</a></li>
+          <li><a href="/disclaimer.html">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> Image to Text. All rights reserved.</span>
+      <span>Last updated: December 2026</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('formStatus');
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+
+        const data = new FormData(form);
+        const name = String(data.get('name') || '').trim();
+        const email = String(data.get('email') || '').trim();
+        const subject = String(data.get('subject') || 'Website message');
+        const message = String(data.get('message') || '').trim();
+        const body = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message;
+        const mailto =
+          'mailto:hello@example.com?subject=' +
+          encodeURIComponent('[Image to Text] ' + subject) +
+          '&body=' +
+          encodeURIComponent(body);
+
+        window.location.href = mailto;
+        status.hidden = false;
+        status.dataset.kind = 'ok';
+        status.textContent =
+          'Your email app should open now with the message ready to send. If nothing happens, write to hello@example.com directly.';
+      });
+    })();
+  </script>
+</body>
+</html>

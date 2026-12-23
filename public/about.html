@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About — Image to Text</title>
+  <meta name="description" content="About Image to Text: a free converter that reads text from images with a private on-device OCR engine and an optional Cloud AI engine." />
+  <meta name="theme-color" content="#f4efe4" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/shared.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/" aria-label="Image to Text — home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 9h8"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+        </span>
+        <span class="brand-name">Image <b>to</b> Text</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="Main">
+        <a href="/#tool">Tool</a>
+        <a href="/#how">How it works</a>
+        <a href="/#compare">Compare</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/about.html" aria-current="page">About</a>
+        <a class="nav-cta" href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="kicker">About</span>
+        <h1>A small tool with one job: read the words in your images.</h1>
+        <p class="page-lead">Image to Text is a free converter for photos, screenshots and scans. No account, no install, no catch. It starts with image to text, and more tools will join it later.</p>
+      </div>
+    </section>
+
+    <section class="page-body">
+      <div class="container page-narrow">
+        <div class="prose">
+          <h2>Why two engines?</h2>
+          <p>OCR is not one problem. A clean screenshot and a photo of a sign in a busy street need different tools. So the converter gives you two engines and lets you pick:</p>
+          <ul>
+            <li><strong>Local OCR</strong> runs inside your browser with Tesseract. It is fast, free, unlimited and private: your image never leaves your device. It is the default for good reason.</li>
+            <li><strong>Cloud AI OCR</strong> sends the image to <a href="https://ocr.space/" target="_blank" rel="noopener noreferrer">OCR.space</a>, a stronger online engine. Use it for hard photos, stylish fonts and busy backgrounds. Each visitor gets 10 reads a day.</li>
+          </ul>
+          <p>If Local OCR gets a result wrong, you can send that one image to Cloud AI with a single click.</p>
+
+          <h2>Privacy by default</h2>
+          <p>Most of the time your images stay with you. Local OCR downloads the engine and the language file once, then does all the work on your own phone or computer. We do not see your images, and we do not store them.</p>
+          <p>Cloud AI works differently: the image passes through our server to OCR.space. We do not save the image or the text. For private papers like bills or ID cards, use Local OCR.</p>
+
+          <h2>What it is good at</h2>
+          <p>The tool handles up to 20 images at once and 20 languages. It can straighten tilted photos, remove shadows and enlarge small text before reading. You can edit the text, copy it, and save it as a .txt file.</p>
+          <p>It is not good at handwriting, page layout, PDF files or very large images. We list those limits on the home page, so you know before you start.</p>
+
+          <h2>More tools are coming</h2>
+          <p>This page is the first tool of a growing set. Future tools will live on their own pages and share the same simple, private approach.</p>
+
+          <h2>Get in touch</h2>
+          <p>Found a bug, have an idea, or want to suggest the next tool? Write to us at <a href="mailto:hello@example.com">hello@example.com</a> or use the <a href="/contact.html">contact page</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Image to Text — home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 9h8"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+          </span>
+          <span class="brand-name">Image <b>to</b> Text</span>
+        </a>
+        <p>Free image to text converter. Read text on your device, or use Cloud AI for hard images.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tool</h4>
+        <ul>
+          <li><a href="/#tool">Image to Text</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#compare">Local vs Cloud AI</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Use</a></li>
+          <li><a href="/cookies.html">Cookie Policy</a></li>
+          <li><a href="/disclaimer.html">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> Image to Text. All rights reserved.</span>
+      <span>Last updated: December 2026</span>
+    </div>
+  </footer>
+</body>
+</html>
